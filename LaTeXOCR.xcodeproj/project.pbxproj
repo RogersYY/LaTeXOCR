@@ -19,6 +19,9 @@
 		C7D48ACD2CC4D29100BE2130 /* LaTeXOCRTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D48ACC2CC4D29100BE2130 /* LaTeXOCRTests.swift */; };
 		C7D48AD72CC4D29100BE2130 /* LaTeXOCRUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D48AD62CC4D29100BE2130 /* LaTeXOCRUITests.swift */; };
 		C7D48AD92CC4D29100BE2130 /* LaTeXOCRUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D48AD82CC4D29100BE2130 /* LaTeXOCRUITestsLaunchTests.swift */; };
+		C7E0C0A22F0A000100A1B2C3 /* OCRRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C0A12F0A000100A1B2C3 /* OCRRequest.swift */; };
+		C7E0C0A42F0A000100A1B2C3 /* LatexFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C0A32F0A000100A1B2C3 /* LatexFormatter.swift */; };
+		C7E0C0A62F0A000100A1B2C3 /* RecognitionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C0A52F0A000100A1B2C3 /* RecognitionStatus.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -56,6 +59,9 @@
 		C7D48AD22CC4D29100BE2130 /* LaTeXOCRUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LaTeXOCRUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C7D48AD62CC4D29100BE2130 /* LaTeXOCRUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaTeXOCRUITests.swift; sourceTree = "<group>"; };
 		C7D48AD82CC4D29100BE2130 /* LaTeXOCRUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaTeXOCRUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		C7E0C0A12F0A000100A1B2C3 /* OCRRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCRRequest.swift; sourceTree = "<group>"; };
+		C7E0C0A32F0A000100A1B2C3 /* LatexFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatexFormatter.swift; sourceTree = "<group>"; };
+		C7E0C0A52F0A000100A1B2C3 /* RecognitionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecognitionStatus.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -125,6 +131,9 @@
 				C70819242DACBC7E00647AAF /* KaTexView.swift */,
 				C7710A9A2DACDD79000E70E5 /* MainBoardView.swift */,
 				C7710A9C2DACE18E000E70E5 /* IdentifyProcess.swift */,
+				C7E0C0A12F0A000100A1B2C3 /* OCRRequest.swift */,
+				C7E0C0A32F0A000100A1B2C3 /* LatexFormatter.swift */,
+				C7E0C0A52F0A000100A1B2C3 /* RecognitionStatus.swift */,
 			);
 			path = LaTeXOCR;
 			sourceTree = "<group>";
@@ -286,6 +295,9 @@
 			files = (
 				C7C08F7C2CDA1DC0005EDFBD /* AppDelegate.swift in Sources */,
 				C7710A9D2DACE18E000E70E5 /* IdentifyProcess.swift in Sources */,
+				C7E0C0A22F0A000100A1B2C3 /* OCRRequest.swift in Sources */,
+				C7E0C0A42F0A000100A1B2C3 /* LatexFormatter.swift in Sources */,
+				C7E0C0A62F0A000100A1B2C3 /* RecognitionStatus.swift in Sources */,
 				C7D48ABD2CC4D28E00BE2130 /* ContentView.swift in Sources */,
 				C76C0B9F2DB2345600A1B2C3 /* SettingsView.swift in Sources */,
 				C70819252DACBC7E00647AAF /* KaTexView.swift in Sources */,
@@ -473,7 +485,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.3;
+				MARKETING_VERSION = 1.2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yan.LaTeXOCR;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -505,7 +517,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.3;
+				MARKETING_VERSION = 1.2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yan.LaTeXOCR;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
