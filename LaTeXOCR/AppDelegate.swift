@@ -126,7 +126,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     private func setupGlobalMonitor() {
         let handler: (NSEvent) -> Void = { event in
-            if event.modifierFlags.contains(.command) &&
+            // 按住快捷键时系统会重复发送 keyDown：只响应第一次，避免启动多次截图和识别请求
+            if !event.isARepeat &&
+                event.modifierFlags.contains(.command) &&
                 event.modifierFlags.contains(.shift) &&
                 event.keyCode == 0 /* A key */ {
                 // 触发截图
