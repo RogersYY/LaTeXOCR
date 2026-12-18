@@ -6,11 +6,13 @@
 //
 import SwiftUI
 import AppKit
+import Carbon.HIToolbox
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     var statusItem: NSStatusItem!
     var popover: NSPopover!
     var contentWindow: NSWindow?
+    private var screenshotHotKey: GlobalHotKey?
     
     func applicationDidFinishLaunching(_ notification: Notification) {
               // 创建状态栏图标
@@ -125,23 +127,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     private func setupGlobalMonitor() {
-        let handler: (NSEvent) -> Void = { event in
-            // 按住快捷键时系统会重复发送 keyDown：只响应第一次，避免启动多次截图和识别请求
-            if !event.isARepeat &&
-                event.modifierFlags.contains(.command) &&
-                event.modifierFlags.contains(.shift) &&
-                event.keyCode == 0 /* A key */ {
-                // 触发截图
-                NotificationCenter.default.post(name: Notification.Name("TriggerScreenshot"), object: nil)
-            }
+        // 用 Carbon 注册系统级热键：⌘⇧A 会被本应用独占，不再传给前台应用或系统「服务」
+        // （例如终端的「Search man Page Index in Terminal」默认也是 ⌘⇧A）
+        screenshotHotKey = GlobalHotKey(
+            keyCode: UInt32(kVK_ANSI_A),
+            modifiers: UInt32(cmdKey | shiftKey)
+        ) {
+            NotificationCenter.default.post(name: Notification.Name("TriggerScreenshot"), object: nil)
         }
-        
-        NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { event in
-            handler(event)
-        }
-        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-            handler(event)
-            return event
+        if screenshotHotKey == nil {
+            NSLog("LaTeXOCR: 注册全局快捷键 ⌘⇧A 失败，可能已被其他应用占用")
         }
     }
     
@@ -151,5 +146,52 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             contentWindow?.makeKeyAndOrderFront(nil)
         }
         return true
+    }
+}
+
+/// 通过 Carbon `RegisterEventHotKey` 注册的全局热键。
+/// 与 `NSEvent.addGlobalMonitorForEvents` 不同，按键会被本应用独占，不会再分发给前台应用；
+/// 也不需要「辅助功能」权限，且按住不放时不会重复触发。
+final class GlobalHotKey {
+    private var hotKeyRef: EventHotKeyRef?
+    private var handlerRef: EventHandlerRef?
+    private let action: () -> Void
+
+    init?(keyCode: UInt32, modifiers: UInt32, action: @escaping () -> Void) {
+        self.action = action
+
+        var eventType = EventTypeSpec(
+            eventClass: OSType(kEventClassKeyboard),
+            eventKind: UInt32(kEventHotKeyPressed)
+        )
+        let userData = Unmanaged.passUnretained(self).toOpaque()
+        let installStatus = InstallEventHandler(
+            GetApplicationEventTarget(),
+            { _, _, userData in
+                guard let userData else { return OSStatus(eventNotHandledErr) }
+                Unmanaged<GlobalHotKey>.fromOpaque(userData).takeUnretainedValue().action()
+                return noErr
+            },
+            1,
+            &eventType,
+            userData,
+            &handlerRef
+        )
+        guard installStatus == noErr else { return nil }
+
+        let hotKeyID = EventHotKeyID(signature: OSType(0x4C54_5843) /* 'LTXC' */, id: 1)
+        let registerStatus = RegisterEventHotKey(
+            keyCode, modifiers, hotKeyID, GetApplicationEventTarget(), 0, &hotKeyRef
+        )
+        guard registerStatus == noErr else {
+            if let handlerRef { RemoveEventHandler(handlerRef) }
+            handlerRef = nil
+            return nil
+        }
+    }
+
+    deinit {
+        if let hotKeyRef { UnregisterEventHotKey(hotKeyRef) }
+        if let handlerRef { RemoveEventHandler(handlerRef) }
     }
 }
