@@ -14,7 +14,7 @@ struct LaTeXOCRApp: App {
     
     var body: some Scene{
         Settings{
-            SettingsView()
+            SettingsView(githubStore: appDelegate.githubStore)
         }
     }
 //    var body: some Scene {

@@ -32,9 +32,8 @@ struct KaTeXView: NSViewRepresentable {
         // 主动请求MathML
         func requestMathML() {
             webView?.evaluateJavaScript("window.getMathML && window.getMathML()") { result, error in
-                if let mathML = result as? String {
-                    self.parent.onMathMLReceived?(mathML)
-                }
+                // 公式无法渲染或 KaTeX 未加载时回调空字符串，让等待复制的一方及时结束
+                self.parent.onMathMLReceived?(result as? String ?? "")
             }
         }
         
@@ -57,6 +56,19 @@ struct KaTeXView: NSViewRepresentable {
         }
     }
     
+    /// 把公式写成 JS 字符串字面量，嵌进页面里的 <script>。
+    /// JSON 字符串就是合法的 JS 字符串：换行、引号、反斜杠都会转义。以前只转义了反斜杠和引号，
+    /// 多行公式（如分行的 aligned）会让整段脚本语法错误，预览空白、MathML 也取不到。
+    static func javaScriptStringLiteral(_ formula: String) -> String {
+        guard let data = try? JSONEncoder().encode(formula),
+              let literal = String(data: data, encoding: .utf8) else {
+            return "\"\""
+        }
+        // 页面脚本里不能出现 "<"：公式里的 "</script>"、"<!--<script>" 会改变 HTML 解析，
+        // 让脚本提前结束或一直吞到页面末尾。写成 "\u003c"，JS 里的值不变
+        return literal.replacingOccurrences(of: "<", with: "\\u003c")
+    }
+
     func makeNSView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         let userContentController = WKUserContentController()
@@ -90,9 +102,8 @@ struct KaTeXView: NSViewRepresentable {
         }
         context.coordinator.lastRenderedFormula = latexFormula
         
-        let escapedFormula = latexFormula.replacingOccurrences(of: "\\", with: "\\\\")
-            .replacingOccurrences(of: "\"", with: "\\\"")
-        
+        let formulaLiteral = Self.javaScriptStringLiteral(latexFormula)
+
         let html = """
         <!DOCTYPE html>
         <html>
@@ -108,19 +119,33 @@ struct KaTeXView: NSViewRepresentable {
                     width: 100%;
                     height: 100%;
                     background: transparent;
+                }
+                body {
+                    /* 公式在卡片里上下左右居中；比卡片大时从左上角开始，可以滚动查看 */
+                    display: flex;
                     overflow: auto;
                 }
+                #fit {
+                    /* 占位盒：尺寸等于缩放后的公式，负责居中和滚动范围 */
+                    margin: auto;
+                    flex: none;
+                    overflow: hidden;
+                }
                 #formula {
-                    width: 100%;
+                    width: max-content;
                     padding: 10px;
                     box-sizing: border-box;
                     text-align: center;
                     color: #111111;
+                    transform-origin: 0 0;
                 }
                 .katex-display {
                     margin: 0;
-                    display: flex;
-                    justify-content: center;
+                }
+                .katex-display > .katex > .katex-html > .tag {
+                    /* 公式编号默认绝对定位在最右侧，会压在收缩宽度后的公式上：改为跟在公式后面 */
+                    position: static;
+                    margin-left: 1em;
                 }
                 .katex {
                     color: inherit;
@@ -133,7 +158,7 @@ struct KaTeXView: NSViewRepresentable {
             </style>
         </head>
         <body>
-            <div id="formula"></div>
+            <div id="fit"><div id="formula"></div></div>
             <script>
                     function extractPureMathML(htmlString) {
                         try {
@@ -172,15 +197,24 @@ struct KaTeXView: NSViewRepresentable {
                             return null;
                         }
                     }
+                var source = \(formulaLiteral);
                 try {
-                    katex.render("\(escapedFormula)", document.getElementById("formula"), {
+                    katex.render(source, document.getElementById("formula"), {
                         displayMode: true,
                         throwOnError: false
                     });
-                    var mathmlcode = katex.renderToString("\(escapedFormula)", {
+                    var mathmlcode = katex.renderToString(source, {
                         output: "mathml",
                         throwOnError: false
                     });
+                    // align*、gather、equation 等环境只能在 display 模式下渲染：行内失败时改用 display 模式
+                    if (mathmlcode.indexOf("<math") === -1) {
+                        mathmlcode = katex.renderToString(source, {
+                            output: "mathml",
+                            displayMode: true,
+                            throwOnError: false
+                        });
+                    }
                     // 新增: 暴露getMathML方法
                     window.getMathML = function() {
                         let pureMathML = extractPureMathML(mathmlcode);
@@ -191,6 +225,28 @@ struct KaTeXView: NSViewRepresentable {
                     window.getMathML = function() {
                         return null;
                     };
+                }
+                // 公式比卡片大时等比缩小（最小 0.5 倍）尽量完整显示；字体加载完、窗口缩放后重新计算。
+                // 用 transform 而不是 CSS zoom：zoom 会让 WebKit 把缩小后的上下标抬到 9px 最小字号，位置错乱
+                function fitFormula() {
+                    var fit = document.getElementById("fit");
+                    var el = document.getElementById("formula");
+                    var width = el.offsetWidth;   // offsetWidth/offsetHeight 不受 transform 影响
+                    var height = el.offsetHeight;
+                    if (!width || !height) {
+                        return;
+                    }
+                    var scale = Math.max(0.5, Math.min(1, window.innerWidth / width, window.innerHeight / height));
+                    el.style.transform = "scale(" + scale + ")";
+                    // 向下取整：公式正好被卡片限制时，width * scale 的浮点误差（如 322.00000000000006）
+                    // 向上取整会多出 1px，出现滚动条；少的不到 1px 落在内边距里，看不出来
+                    fit.style.width = Math.floor(width * scale) + "px";
+                    fit.style.height = Math.floor(height * scale) + "px";
+                }
+                fitFormula();
+                window.addEventListener("resize", fitFormula);
+                if (document.fonts) {
+                    document.fonts.ready.then(fitFormula);
                 }
             </script>
         </body>
