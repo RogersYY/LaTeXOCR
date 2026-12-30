@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+    let githubStore: GitHubStore
     @AppStorage("apiBaseURL") private var apiBaseURL: String = ""
     @AppStorage("apiKey") private var apiKey: String = ""
     @AppStorage("apiModel") private var apiModel: String = "gpt-5.2"
@@ -86,6 +87,7 @@ struct SettingsView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+            GitHubSettingsSection(store: githubStore)
         }
         .padding(20)
         .frame(width: 420)
@@ -93,5 +95,5 @@ struct SettingsView: View {
 }
 
 #Preview {
-    SettingsView()
+    SettingsView(githubStore: GitHubStore())
 }

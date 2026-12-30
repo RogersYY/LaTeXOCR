@@ -8,7 +8,7 @@
   - 使用 `@NSApplicationDelegateAdaptor` 挂接 `AppDelegate`。
   - Settings 场景挂载 `SettingsView` 作为设置页。
 - 状态栏与窗口：`LaTeXOCR/AppDelegate.swift`
-  - 创建状态栏图标与菜单项。
+  - 创建状态栏图标；图标旁显示今日 GitHub 贡献数，点击弹出统计面板（`NSPopover`）。
   - 创建主窗口并展示 `MainBoardView`。
   - 注册全局快捷键（目前用于截图）。
 
@@ -54,7 +54,18 @@
 - 剪贴板写入：`IdentifyProcess.copyStringToPasteboard(...)`
   - 以 `public.mathml` + 纯文本写入，便于 Word 识别。
 
-## 7. 你可以从这个项目学到什么
+## 7. GitHub 提交统计
+
+代码在 `LaTeXOCR/GitHub/`：
+
+- `GitHubStore.swift`：登录状态与数据，供菜单栏、面板和设置页共用；启动时、每 15 分钟、唤醒后、跨零点时刷新。
+- `GitHubAuth.swift`：用 Device Flow 登录只读的 GitHub App；`KeychainStore.swift` 保存 token。
+- `GitHubAPI.swift`：用 GraphQL 读取贡献日历，再补上还没进入默认分支的提交（GitHub 日历不统计它们）。请求必须带 `Time-Zone` 头，否则“今天”按 UTC 划分。
+- `ContributionStats.swift`：合并、连续天数、热力图分列的纯计算。
+- `MenuBarIcon.swift`：菜单栏图标（3×3 迷你热力图）。
+- `ContributionPanelView.swift`、`GitHubLoginView.swift`、`GitHubSettingsSection.swift`：界面。
+
+## 8. 你可以从这个项目学到什么
 
 - SwiftUI + AppKit 混合开发（状态栏与主窗口）。
 - `@AppStorage` 做设置持久化。
@@ -62,7 +73,7 @@
 - macOS 剪贴板 API 的使用。
 - 通过 `URLSession` 完成 OCR API 请求。
 
-## 8. 建议的学习顺序
+## 9. 建议的学习顺序
 
 1. `LaTeXOCRApp.swift` 与 `AppDelegate.swift`：理解应用启动与菜单窗口。
 2. `MainBoardView.swift`：掌握 SwiftUI 布局与状态绑定。

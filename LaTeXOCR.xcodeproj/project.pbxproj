@@ -22,6 +22,19 @@
 		C7E0C0A22F0A000100A1B2C3 /* OCRRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C0A12F0A000100A1B2C3 /* OCRRequest.swift */; };
 		C7E0C0A42F0A000100A1B2C3 /* LatexFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C0A32F0A000100A1B2C3 /* LatexFormatter.swift */; };
 		C7E0C0A62F0A000100A1B2C3 /* RecognitionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C0A52F0A000100A1B2C3 /* RecognitionStatus.swift */; };
+		C7E0C1022F0B000100A1B2C3 /* ContributionStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1012F0B000100A1B2C3 /* ContributionStats.swift */; };
+		C7E0C1042F0B000100A1B2C3 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1032F0B000100A1B2C3 /* KeychainStore.swift */; };
+		C7E0C1062F0B000100A1B2C3 /* GitHubAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1052F0B000100A1B2C3 /* GitHubAuth.swift */; };
+		C7E0C1082F0B000100A1B2C3 /* GitHubAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1072F0B000100A1B2C3 /* GitHubAPI.swift */; };
+		C7E0C10A2F0B000100A1B2C3 /* GitHubStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1092F0B000100A1B2C3 /* GitHubStore.swift */; };
+		C7E0C10C2F0B000100A1B2C3 /* ContributionPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C10B2F0B000100A1B2C3 /* ContributionPanelView.swift */; };
+		C7E0C10E2F0B000100A1B2C3 /* GitHubLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C10D2F0B000100A1B2C3 /* GitHubLoginView.swift */; };
+		C7E0C1102F0B000100A1B2C3 /* GitHubSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C10F2F0B000100A1B2C3 /* GitHubSettingsSection.swift */; };
+		C7E0C1122F0B000100A1B2C3 /* ContributionStatsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1112F0B000100A1B2C3 /* ContributionStatsTests.swift */; };
+		C7E0C1142F0B000100A1B2C3 /* GitHubAuthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1132F0B000100A1B2C3 /* GitHubAuthTests.swift */; };
+		C7E0C1162F0B000100A1B2C3 /* GitHubAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1152F0B000100A1B2C3 /* GitHubAPITests.swift */; };
+		C7E0C1182F0B000100A1B2C3 /* GitHubStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1172F0B000100A1B2C3 /* GitHubStoreTests.swift */; };
+		C7E0C11A2F0B000100A1B2C3 /* MenuBarIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E0C1192F0B000100A1B2C3 /* MenuBarIcon.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,6 +75,19 @@
 		C7E0C0A12F0A000100A1B2C3 /* OCRRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCRRequest.swift; sourceTree = "<group>"; };
 		C7E0C0A32F0A000100A1B2C3 /* LatexFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatexFormatter.swift; sourceTree = "<group>"; };
 		C7E0C0A52F0A000100A1B2C3 /* RecognitionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecognitionStatus.swift; sourceTree = "<group>"; };
+		C7E0C1012F0B000100A1B2C3 /* ContributionStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContributionStats.swift; sourceTree = "<group>"; };
+		C7E0C1032F0B000100A1B2C3 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		C7E0C1052F0B000100A1B2C3 /* GitHubAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubAuth.swift; sourceTree = "<group>"; };
+		C7E0C1072F0B000100A1B2C3 /* GitHubAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubAPI.swift; sourceTree = "<group>"; };
+		C7E0C1092F0B000100A1B2C3 /* GitHubStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubStore.swift; sourceTree = "<group>"; };
+		C7E0C10B2F0B000100A1B2C3 /* ContributionPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContributionPanelView.swift; sourceTree = "<group>"; };
+		C7E0C10D2F0B000100A1B2C3 /* GitHubLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubLoginView.swift; sourceTree = "<group>"; };
+		C7E0C10F2F0B000100A1B2C3 /* GitHubSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubSettingsSection.swift; sourceTree = "<group>"; };
+		C7E0C1112F0B000100A1B2C3 /* ContributionStatsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContributionStatsTests.swift; sourceTree = "<group>"; };
+		C7E0C1132F0B000100A1B2C3 /* GitHubAuthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubAuthTests.swift; sourceTree = "<group>"; };
+		C7E0C1152F0B000100A1B2C3 /* GitHubAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubAPITests.swift; sourceTree = "<group>"; };
+		C7E0C1172F0B000100A1B2C3 /* GitHubStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubStoreTests.swift; sourceTree = "<group>"; };
+		C7E0C1192F0B000100A1B2C3 /* MenuBarIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarIcon.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -134,6 +160,7 @@
 				C7E0C0A12F0A000100A1B2C3 /* OCRRequest.swift */,
 				C7E0C0A32F0A000100A1B2C3 /* LatexFormatter.swift */,
 				C7E0C0A52F0A000100A1B2C3 /* RecognitionStatus.swift */,
+				C7E0C1F02F0B000100A1B2C3 /* GitHub */,
 			);
 			path = LaTeXOCR;
 			sourceTree = "<group>";
@@ -150,6 +177,10 @@
 			isa = PBXGroup;
 			children = (
 				C7D48ACC2CC4D29100BE2130 /* LaTeXOCRTests.swift */,
+				C7E0C1112F0B000100A1B2C3 /* ContributionStatsTests.swift */,
+				C7E0C1132F0B000100A1B2C3 /* GitHubAuthTests.swift */,
+				C7E0C1152F0B000100A1B2C3 /* GitHubAPITests.swift */,
+				C7E0C1172F0B000100A1B2C3 /* GitHubStoreTests.swift */,
 			);
 			path = LaTeXOCRTests;
 			sourceTree = "<group>";
@@ -161,6 +192,22 @@
 				C7D48AD82CC4D29100BE2130 /* LaTeXOCRUITestsLaunchTests.swift */,
 			);
 			path = LaTeXOCRUITests;
+			sourceTree = "<group>";
+		};
+		C7E0C1F02F0B000100A1B2C3 /* GitHub */ = {
+			isa = PBXGroup;
+			children = (
+				C7E0C1012F0B000100A1B2C3 /* ContributionStats.swift */,
+				C7E0C1032F0B000100A1B2C3 /* KeychainStore.swift */,
+				C7E0C1052F0B000100A1B2C3 /* GitHubAuth.swift */,
+				C7E0C1072F0B000100A1B2C3 /* GitHubAPI.swift */,
+				C7E0C1092F0B000100A1B2C3 /* GitHubStore.swift */,
+				C7E0C10B2F0B000100A1B2C3 /* ContributionPanelView.swift */,
+				C7E0C10D2F0B000100A1B2C3 /* GitHubLoginView.swift */,
+				C7E0C10F2F0B000100A1B2C3 /* GitHubSettingsSection.swift */,
+				C7E0C1192F0B000100A1B2C3 /* MenuBarIcon.swift */,
+			);
+			path = GitHub;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -303,6 +350,15 @@
 				C70819252DACBC7E00647AAF /* KaTexView.swift in Sources */,
 				C7710A9B2DACDD79000E70E5 /* MainBoardView.swift in Sources */,
 				C7D48ABB2CC4D28E00BE2130 /* LaTeXOCRApp.swift in Sources */,
+				C7E0C11A2F0B000100A1B2C3 /* MenuBarIcon.swift in Sources */,
+				C7E0C1022F0B000100A1B2C3 /* ContributionStats.swift in Sources */,
+				C7E0C1042F0B000100A1B2C3 /* KeychainStore.swift in Sources */,
+				C7E0C1062F0B000100A1B2C3 /* GitHubAuth.swift in Sources */,
+				C7E0C1082F0B000100A1B2C3 /* GitHubAPI.swift in Sources */,
+				C7E0C10A2F0B000100A1B2C3 /* GitHubStore.swift in Sources */,
+				C7E0C10C2F0B000100A1B2C3 /* ContributionPanelView.swift in Sources */,
+				C7E0C10E2F0B000100A1B2C3 /* GitHubLoginView.swift in Sources */,
+				C7E0C1102F0B000100A1B2C3 /* GitHubSettingsSection.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,6 +367,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				C7D48ACD2CC4D29100BE2130 /* LaTeXOCRTests.swift in Sources */,
+				C7E0C1122F0B000100A1B2C3 /* ContributionStatsTests.swift in Sources */,
+				C7E0C1142F0B000100A1B2C3 /* GitHubAuthTests.swift in Sources */,
+				C7E0C1162F0B000100A1B2C3 /* GitHubAPITests.swift in Sources */,
+				C7E0C1182F0B000100A1B2C3 /* GitHubStoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -485,7 +545,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.4;
+				MARKETING_VERSION = 1.2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yan.LaTeXOCR;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -517,7 +577,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.4;
+				MARKETING_VERSION = 1.2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yan.LaTeXOCR;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
